@@ -1,0 +1,128 @@
+﻿@import "tailwindcss";
+
+:root {
+  --background: #fffaf5;
+  --foreground: #2d1c1f;
+  --surface: #ffffffcc;
+  --surface-soft: rgba(255, 255, 255, 0.74);
+  --primary: #e65c7b;
+  --primary-soft: #c94261;
+  --primary-pale: #ffe4ea;
+  --accent: #f9a826;
+  --muted: #725760;
+  --border: rgba(230, 92, 123, 0.24);
+  --shadow-card: 0 18px 54px rgba(170, 58, 88, 0.16);
+  --radius-card: 1.5rem;
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-pale: var(--primary-pale);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --font-display: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+  --font-headline: "Palatino Linotype", "Book Antiqua", serif;
+  --radius-xl: 2rem;
+  --radius-lg: 1.5rem;
+  --radius-default: 1rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.romantic-gradient {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(249, 168, 38, 0.22), transparent 35%),
+    radial-gradient(circle at 88% 84%, rgba(230, 92, 123, 0.22), transparent 40%),
+    linear-gradient(145deg, #fffaf5 0%, #fff3e2 45%, #ffe9ef 100%);
+  background-size: 120% 120%;
+  animation: gradientShift 12s ease-in-out infinite;
+}
+
+.glass-card {
+  background: var(--surface-soft);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  position: relative;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.55), transparent 40%);
+  pointer-events: none;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 8px 24px rgba(217, 90, 120, 0.32);
+}
+
+.btn-yes:hover {
+  box-shadow: 0 10px 30px rgba(217, 90, 120, 0.4);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+.bg-accent-orb {
+  background: radial-gradient(circle at 30% 30%, rgba(249, 168, 38, 0.55), rgba(249, 168, 38, 0));
+  filter: blur(14px);
+}
+
+.bg-primary-orb {
+  background: radial-gradient(circle at 50% 50%, rgba(230, 92, 123, 0.4), rgba(230, 92, 123, 0));
+  filter: blur(18px);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--primary-pale);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
